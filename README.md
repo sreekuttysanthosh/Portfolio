@@ -18,9 +18,9 @@ Welcome to my personal portfolio repository! This website showcases my academic 
 ---
 
 ## 🛠 Tech Stack & Core Competencies
-
-* **Languages & Scripting:** Python (OOP, Data Processing)
-* **Machine Learning & AI:** Scikit-Learn, Graph Neural Networks (GNNs), Model Interpretability (SHAP), PyTorch / PyG
+ 
+* **Languages & Scripting:** Python (OOP, Data Processing) , numpy , sql
+* **Machine Learning & AI:** Scikit-Learn, Graph Neural Networks (GNNs), Model Interpretability (SHAP), PyTorch / PyG , Gemma  , web scrapping
 * **Bio-AI & Multi-Omics:** BioPython, RDKit, PubMed Entrez API, NGS Data Pipelines ,Docking
 * **Generative AI & Web Tooling:** Google Gemini API, Streamlit, HTML5, 
 * **Version Control & Tools:** Git, GitHub, VS Code
