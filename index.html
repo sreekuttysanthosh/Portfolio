@@ -1,190 +1,1221 @@
-<!doctype html>
-<html lang="en" class="light">
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#fbfbf9" />
-  <meta name="description" content="Sreekutty Santhosh — MSc Data Science & Bio AI portfolio. Exploring biomedical AI, bioinformatics, machine learning and research." />
-  <title>Sreekutty Santhosh | Data Science & Bio AI</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sreekutty Santhosh | Data Science & Bio AI Portfolio</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              900: '#134e4a',
+              accent: '#6366f1',
+              accentDark: '#4f46e5'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Font Awesome & Lucide Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    :root{--bg:#fbfbf9;--paper:#fff;--ink:#172033;--muted:#68717d;--line:#e8e9e6;--teal:#28bcae;--teal-dark:#168f86;--blue:#4f8ee8;--lav:#8c73d8;--gold:#e9b43c;--shadow:0 18px 50px rgba(24,39,54,.08);--nav:rgba(251,251,249,.88)}
-    html.dark{--bg:#0b1020;--paper:#111a2b;--ink:#f3f6fb;--muted:#a4afc0;--line:#263248;--teal:#48d6c3;--teal-dark:#27b7a8;--blue:#7ba9ff;--lav:#aa98ff;--gold:#f2c45b;--shadow:0 20px 55px rgba(0,0,0,.24);--nav:rgba(11,16,32,.88)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.eyebrow{display:flex;align-items:center;gap:14px;color:var(--teal-dark);font-size:.76rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-bottom:22px}.eyebrow:after{content:'';height:1px;background:var(--line);flex:1}.section{padding:68px 0}.section-heading{font:800 clamp(1.9rem,4vw,2.7rem)/1.15 Manrope,sans-serif;letter-spacing:-.06em;margin:0 0 12px}.section-intro{max-width:680px;margin:0 0 27px;color:var(--muted)}.accent{color:var(--teal-dark)}.gradient{background:linear-gradient(105deg,#32c6b6,#4b8fe8);-webkit-background-clip:text;background-clip:text;color:transparent}
-    header{height:76px;position:sticky;top:0;z-index:30;background:var(--nav);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em}.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#34c9b7,#527ce9);display:grid;place-items:center;color:white;font-size:.95rem;box-shadow:0 7px 18px #26bbaa33}.brand span span{color:var(--teal-dark)}.nav-links{display:flex;align-items:center;gap:24px;font-size:.87rem;color:var(--muted);font-weight:600}.nav-links a:hover{color:var(--teal-dark)}.nav-actions{display:flex;gap:10px;align-items:center}.icon-btn,.menu-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer}.menu-btn{display:none}.mobile-nav{display:none}
-    .hero{padding:76px 0 80px;min-height:590px;display:flex;align-items:center;position:relative;overflow:hidden}.hero:before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#45cabb1c,transparent 68%);right:-120px;top:-100px;pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:center;position:relative}.hello{font-family:Manrope,sans-serif;font-size:clamp(3.1rem,7vw,5.6rem);line-height:1.03;letter-spacing:-.075em;margin:0 0 25px;font-weight:800}.hero-lead{font-size:1.2rem;line-height:1.7;color:var(--muted);max-width:720px;margin:0 0 18px}.hero-note{border-left:2px solid var(--line);padding:7px 0 7px 20px;color:var(--muted);margin:22px 0 28px}.discipline-row{display:flex;flex-wrap:wrap;gap:28px;margin:34px 0 0}.discipline{min-width:72px;text-align:center;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.13em}.discipline i{display:block;font-size:1.3rem;margin-bottom:8px;color:var(--ink)}.hero-panel{border:1px solid var(--line);background:var(--paper);border-radius:24px;padding:27px;box-shadow:var(--shadow);position:relative}.panel-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:.75rem;color:var(--muted)}.panel-top strong{color:var(--teal-dark);letter-spacing:.14em}.snapshot-item{display:flex;gap:13px;padding:16px 0}.snapshot-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#2abcae15;color:var(--teal-dark);flex-shrink:0}.snapshot-item b{display:block;font-size:.94rem}.snapshot-item small{color:var(--muted);font-size:.8rem;display:block;line-height:1.5}.panel-bottom{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:.77rem;color:var(--muted)}.status{color:var(--teal-dark)}.status:before{content:'●';font-size:.65rem;margin-right:7px}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}.about-copy{font-size:1.08rem;color:var(--muted);max-width:570px}.about-copy strong{color:var(--ink)}.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fact{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}.fact i{color:var(--teal-dark);font-size:1.15rem}.fact b{display:block;margin:9px 0 3px}.fact small{color:var(--muted)}
-    .timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin:48px 0 0;padding-top:31px}.timeline:before{content:'';position:absolute;left:7%;right:7%;top:12px;height:1px;background:var(--line)}.timeline-item{position:relative;padding:0 18px;text-align:center}.timeline-dot{position:absolute;top:-25px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}.timeline-item:nth-child(2) .timeline-dot{border-color:var(--blue)}.timeline-item:nth-child(3) .timeline-dot{border-color:var(--gold)}.timeline-date{color:var(--teal-dark);font-size:.8rem;font-weight:800;letter-spacing:.1em}.timeline-item h3{font-size:1.08rem;margin:8px 0 3px}.timeline-item p{margin:0;color:var(--muted);font-size:.88rem}
-    .academic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}.flip-card{height:310px;cursor:pointer;outline:none}.flip-inner{height:100%;width:100%;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.flip-card.flipped .flip-inner{transform:rotateY(180deg)}.flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:28px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(25,40,55,.035)}.flip-front{border-top:3px solid var(--teal)}.flip-card:nth-child(2) .flip-front{border-top-color:var(--blue)}.flip-card:nth-child(3) .flip-front{border-top-color:var(--lav)}.flip-back{transform:rotateY(180deg);background:var(--ink);color:var(--bg);border-color:transparent}.flip-back p,.flip-back li{color:color-mix(in srgb,var(--bg) 72%,transparent)}.flip-icon{font-size:1.6rem;color:var(--teal-dark);margin-bottom:24px}.flip-face h3{font-family:Manrope,sans-serif;font-size:1.35rem;line-height:1.25;margin:0 0 7px;letter-spacing:-.04em}.flip-date{color:var(--muted);font-weight:600;font-size:.88rem}.flip-desc{color:var(--muted);font-size:.92rem;margin:18px 0}.flip-hint{margin-top:auto;text-align:right;color:var(--muted);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}.flip-back h3{color:var(--bg);margin-bottom:12px}.flip-back ul{padding-left:18px;margin:0;font-size:.88rem}.flip-back li{margin:8px 0}.flip-back .flip-hint{color:var(--teal)}
-    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.project{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:240px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}.project:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.project-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:25px}.project-status{font-size:.7rem;color:var(--teal-dark);background:#28bcae13;padding:5px 10px;border-radius:20px;font-weight:700}.project-stack{font-size:.72rem;color:var(--muted);font-family:monospace}.project h3{font-family:Manrope,sans-serif;font-size:1.2rem;line-height:1.35;letter-spacing:-.035em;margin:0 35px 8px 0}.project-sub{font-size:.86rem;color:var(--teal-dark);font-weight:700;margin:0 0 10px}.project-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 17px;font-size:.75rem;font-weight:800}.project-links a{display:inline-flex;align-items:center;gap:6px;color:var(--teal-dark);transition:color .2s,transform .2s}.project-links a:hover{color:var(--blue);transform:translateY(-1px)}.project-links .github-link{color:var(--muted)}.project-links .github-link:hover{color:var(--ink)}.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.tag{font-size:.69rem;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 8px;color:var(--muted)}.project-open{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--teal-dark);cursor:pointer;font-size:1rem;transition:.2s}.project-open:hover{background:var(--teal);color:#fff;transform:rotate(45deg)}.filter-row{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}.filter{border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:30px;padding:8px 14px;font-size:.77rem;font-weight:700;cursor:pointer}.filter.active{background:var(--teal);border-color:var(--teal);color:#fff}
-    .skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.skill-group{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:22px}.skill-title{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;margin-bottom:18px}.skill-title i{color:var(--teal-dark)}.skill-list{display:flex;flex-wrap:wrap;gap:8px}.skill-list span{font-size:.78rem;color:var(--muted);padding:7px 10px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
-    .experience-list{max-width:980px;margin:26px auto 0;display:grid;gap:14px}.experience{padding:21px 25px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:16px;background:var(--paper)}.experience:nth-child(2){border-left-color:var(--lav)}.exp-head{display:flex;justify-content:space-between;gap:18px;align-items:start}.experience h3{margin:0;font-size:1.08rem}.experience .org{color:var(--teal-dark);font-weight:700;font-size:.9rem}.experience time{font-size:.75rem;color:var(--muted);white-space:nowrap}.experience p{font-size:.87rem;color:var(--muted);margin:12px 0}.text-link{border:0;background:none;color:var(--teal-dark);font-size:.78rem;font-weight:800;padding:0;cursor:pointer}.lead-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.lead-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:22px}.lead-card h3{margin:10px 0 4px;font-size:1.03rem}.lead-card p{font-size:.86rem;color:var(--muted);margin:7px 0 0}.lead-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.73rem}.lead-card i{color:var(--teal-dark)}
-    .honor-list{max-width:900px;margin:auto;display:grid;gap:12px}.honor{display:flex;gap:17px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px}.honor-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#eab83c18;color:#c99420;flex-shrink:0}.honor h3{margin:0;font-size:.96rem}.honor p{margin:4px 0 0;color:var(--muted);font-size:.82rem}.honor button{margin-left:auto;border:0;background:none;color:var(--teal-dark);font-weight:800;font-size:.75rem;cursor:pointer;white-space:nowrap}
-    .interest-shell{position:relative;max-width:900px;margin:auto;overflow:hidden}.interest-track{display:flex;gap:17px;transition:transform .45s ease}.interest-card{flex:0 0 calc(50% - 9px);min-height:265px;padding:30px;border:1px solid var(--line);border-radius:23px;background:var(--paper);position:relative;overflow:hidden}.interest-card:after{content:'';position:absolute;width:160px;height:160px;border:1px dashed var(--teal);border-radius:50%;right:-50px;bottom:-55px;opacity:.3}.interest-card .scribble{font-family:Caveat,cursive;color:var(--teal-dark);font-size:1.5rem;transform:rotate(-4deg);display:inline-block}.interest-card h3{font-family:Manrope,sans-serif;font-size:1.4rem;line-height:1.3;margin:15px 0 10px;letter-spacing:-.04em}.interest-card p{color:var(--muted);font-size:.91rem;max-width:360px}.interest-card i{font-size:1.5rem;color:var(--lav);position:absolute;bottom:25px;left:30px}.interest-controls{display:flex;justify-content:center;gap:12px;margin-top:25px}.round-control{width:43px;height:43px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer}.round-control:hover{border-color:var(--teal);color:var(--teal-dark)}
-    .cv-card{max-width:680px;margin:auto;border:1px solid var(--line);background:var(--paper);border-radius:26px;padding:44px;text-align:center;box-shadow:var(--shadow);position:relative}.cv-symbol{width:78px;height:78px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--teal-dark);font-size:2rem;margin:0 auto 22px}.cv-card h3{font-family:Manrope,sans-serif;font-size:1.8rem;margin:0}.cv-card .mono{font-family:monospace;color:var(--muted);margin:5px 0 20px}.cv-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.cv-tags span{border:1px solid var(--line);border-radius:30px;padding:6px 12px;font-size:.75rem;color:var(--muted)}.cv-note{font-size:.8rem;color:var(--muted);margin:26px 0 0}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.contact-title{font-family:Manrope,sans-serif;font-size:clamp(2.8rem,6vw,4.4rem);letter-spacing:-.07em;line-height:1.05;margin:0 0 18px}.contact-copy{color:var(--muted);font-size:1.05rem;max-width:480px}.contact-links{display:grid;gap:12px}.contact-link{display:flex;align-items:center;justify-content:space-between;padding:20px 23px;border:1px solid var(--line);border-radius:16px;background:var(--paper);font-weight:700;transition:.2s}.contact-link:hover{border-color:var(--teal);transform:translateX(4px)}.contact-link span{display:flex;align-items:center;gap:15px}.contact-link i{color:var(--teal-dark)}footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    .modal{position:fixed;inset:0;z-index:60;background:#101827b8;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;box-shadow:0 25px 90px #0003}.modal-close{position:absolute;right:17px;top:17px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.modal-kicker{color:var(--teal-dark);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.modal-box h2{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.2;margin:8px 45px 8px 0}.modal-sub{color:var(--muted);margin:0 0 22px}.detail-block{padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:13px;margin:11px 0;color:var(--muted);font-size:.9rem}.detail-block b{display:block;color:var(--teal-dark);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}.modal-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.modal-tags span{font-size:.75rem;padding:6px 9px;border-radius:7px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}.modal-actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:20px}.modal-actions a{color:var(--teal-dark);font-weight:800;font-size:.82rem}.cert-frame{width:100%;height:65vh;border:0;border-radius:10px;background:var(--bg)}
-    /* Refined spacing and interactive leadership cards */
-    #experience{padding-top:54px;padding-bottom:58px;background:linear-gradient(180deg,transparent,var(--paper) 48%,transparent)}
-    #experience .section-heading{margin-bottom:8px}
-    #experience .experience{box-shadow:0 8px 28px rgba(24,39,54,.035);transition:transform .22s,box-shadow .22s}
-    #experience .experience:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-    #skills{padding-top:58px;padding-bottom:58px}
-    #skills .skill-grid{margin-top:24px;gap:14px}
-    .lead-flip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;perspective:1200px}
-    .lead-flip{height:270px;cursor:pointer;outline:none}
-    .lead-flip-inner{height:100%;position:relative;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.2,.7,.2,1)}
-    .lead-flip.flipped .lead-flip-inner{transform:rotateY(180deg)}
-    .lead-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:19px;background:var(--paper);padding:23px 25px;display:flex;flex-direction:column;box-shadow:0 9px 28px rgba(24,39,54,.04)}
-    .lead-front{border-left:3px solid var(--teal)}.lead-flip:nth-child(2) .lead-front{border-left-color:var(--lav)}.lead-flip:nth-child(3) .lead-front{border-left-color:var(--blue)}.lead-flip:nth-child(4) .lead-front{border-left-color:var(--gold)}
-    .lead-face>i{font-size:1.35rem;color:var(--teal-dark);margin:19px 0 8px}
-    .lead-face h3{font-family:Manrope,sans-serif;font-size:1.12rem;line-height:1.3;margin:0 0 5px;letter-spacing:-.025em}
-    .lead-face .org{font-size:.83rem;color:var(--teal-dark);font-weight:700}
-    .lead-face .lead-meta{font-size:.7rem}
-    .lead-back{transform:rotateY(180deg);background:var(--ink);color:var(--bg);border-color:transparent}
-    .lead-back h3{color:var(--bg);margin:8px 0}
-    .lead-back p{font-size:.88rem;color:color-mix(in srgb,var(--bg) 76%,transparent);margin:4px 0 12px}
-    .lead-back .scribble{font-family:Caveat,cursive;color:var(--teal);font-size:1.35rem}
-    .lead-back .text-link{margin-top:3px;text-align:left;color:var(--teal)}
-    .lead-back .flip-hint{color:var(--teal)}
-    .lead-face .flip-hint{margin-top:auto;text-align:right;color:var(--muted);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase}
-    #leadership{padding-top:58px;padding-bottom:68px}
-    #interests{padding-top:58px}
-    .interest-shell{max-width:980px}
-    @media(max-width:900px){.lead-flip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:650px){.section{padding:58px 0}.eyebrow{margin-bottom:20px}#experience,#skills,#leadership,#interests{padding-top:48px;padding-bottom:48px}.lead-flip-grid{grid-template-columns:1fr}.lead-flip{height:255px}.experience{padding:19px}.experience-list{gap:12px}.section-intro{margin-bottom:23px}}
-    @media(max-width:900px){.nav-links{gap:13px;font-size:.78rem}.hero-grid{grid-template-columns:1fr;gap:35px}.hero-panel{max-width:600px}.about-grid{grid-template-columns:1fr;gap:28px}.academic-grid,.project-grid{grid-template-columns:repeat(2,1fr)}.skill-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:650px){.wrap{width:min(100% - 34px,560px)}header{height:67px}.nav-links{display:none}.menu-btn{display:block}.mobile-nav{position:absolute;top:67px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:14px 22px 20px;display:none;box-shadow:var(--shadow)}.mobile-nav.open{display:grid;gap:12px}.mobile-nav a{padding:7px 0;color:var(--muted);font-weight:600}.hero{padding:58px 0}.hero-grid{gap:27px}.hello{font-size:clamp(3rem,15vw,4.6rem)}.hero-lead{font-size:1.03rem}.discipline-row{gap:18px;justify-content:space-between}.discipline{min-width:55px;font-size:.59rem}.discipline i{font-size:1.1rem}.section{padding:65px 0}.eyebrow{margin-bottom:27px}.timeline{grid-template-columns:1fr;gap:24px;padding:0 0 0 24px;margin-top:32px}.timeline:before{left:6px;right:auto;top:6px;bottom:6px;width:1px;height:auto}.timeline-item{text-align:left;padding:0 0 0 17px}.timeline-dot{top:7px;left:-23px}.academic-grid,.project-grid,.skill-grid,.lead-grid{grid-template-columns:1fr}.flip-card{height:280px}.project{min-height:210px}.exp-head{display:block}.experience time{display:block;margin-top:6px}.interest-card{flex-basis:100%;min-height:245px}.cv-card{padding:34px 20px}.contact-grid{grid-template-columns:1fr;gap:25px}.contact-link{padding:17px}.footer-row{display:grid;text-align:center}.modal-box{padding:24px 18px}.about-facts{gap:9px}.fact{padding:14px}.honor{align-items:flex-start}.honor button{font-size:.7rem}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19;
+      color: #e2e8f0;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(45, 212, 191, 0.3);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #2dd4bf 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
   </style>
 </head>
-<body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home" aria-label="Sreekutty Santhosh home"><span class="brand-mark">SS</span><span>Sreekutty <span>Santhosh</span></span></a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#academics">Academics</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a><a href="#interests">Interests</a><a href="#cv">CV</a>
-    </nav>
-    <div class="nav-actions"><button class="icon-btn" id="themeToggle" aria-label="Toggle appearance" title="Toggle appearance"><i class="fa-solid fa-moon"></i></button><button class="menu-btn" id="menuToggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button></div>
+<body class="custom-scrollbar antialiased selection:bg-teal-500 selection:text-slate-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-in-out flex items-center gap-3 bg-slate-800 text-teal-400 border border-teal-500/30 px-5 py-3 rounded-xl shadow-2xl">
+    <i class="fa-solid fa-circle-check text-lg"></i>
+    <span id="toast-msg" class="text-sm font-medium text-slate-200">Email copied to clipboard!</span>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"><a href="#about">About</a><a href="#academics">Academics & Extras</a><a href="#projects">Projects / Work</a><a href="#experience">Experience & Training</a><a href="#leadership">Leadership & Community</a><a href="#skills">Skills</a><a href="#honors">Honors</a><a href="#interests">Interests</a><a href="#cv">Curriculum Vitae</a><a href="#contact">Contact</a></nav>
-</header>
-<main>
-  <section class="hero" id="home"><div class="wrap hero-grid">
-    <div>
-      <h1 class="hello">Hello, I'm <span class="gradient">Sreekutty.</span></h1>
-      <p class="hero-lead">I am an M.Sc. Data Science & Bio AI student with a foundation in Zoology and a growing interest in using data, machine learning and computational methods to explore biomedical questions.</p>
-      <p class="hero-note">A little space for my academics, research, experiments with code, and the things I enjoy learning along the way.</p>
-      <div class="discipline-row">
-        <div class="discipline"><i class="fa-solid fa-dna"></i>BIO AI</div><div class="discipline"><i class="fa-solid fa-microscope"></i>BIOINFORMATICS</div><div class="discipline"><i class="fa-solid fa-chart-simple"></i>ANALYSIS</div><div class="discipline"><i class="fa-solid fa-code"></i>CODING</div><div class="discipline"><i class="fa-regular fa-lightbulb"></i>RESEARCH</div>
+
+ <!-- Navigation -->
+<nav class="fixed top-0 left-0 w-full z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center space-x-2">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-teal-400 to-indigo-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-teal-500/20">
+        SS
+      </div>
+      <span class="font-bold text-slate-100 text-lg tracking-tight">Sreekutty <span class="text-teal-400">Santhosh</span></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+      <a href="#about" class="hover:text-teal-400 transition-colors">About</a>
+      <a href="#skills" class="hover:text-teal-400 transition-colors">Skills</a>
+      <a href="#projects" class="hover:text-teal-400 transition-colors">Projects</a>
+      <a href="#experience" class="hover:text-teal-400 transition-colors">Experience</a>
+      <a href="#leadership" class="hover:text-teal-400 transition-colors">Leadership</a>
+      <a href="#honors" class="hover:text-teal-400 transition-colors">Honors</a>
+      <a href="mailto:sreekuttysanthosh30@gmail.com" class="bg-teal-500/10 text-teal-400 border border-teal-500/30 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition-all font-semibold">
+        Get in Touch
+      </a>
+    </div>
+
+    <!-- Mobile Nav Toggle -->
+    <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white p-2">
+      <i class="fa-solid fa-bars text-xl"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 space-y-3">
+    <a href="#about" class="block text-slate-300 hover:text-teal-400">About</a>
+    <a href="#skills" class="block text-slate-300 hover:text-teal-400">Skills</a>
+    <a href="#projects" class="block text-slate-300 hover:text-teal-400">Projects</a>
+    <a href="#experience" class="block text-slate-300 hover:text-teal-400">Experience</a>
+    <a href="#leadership" class="block text-slate-300 hover:text-teal-400">Leadership</a>
+    <a href="#honors" class="block text-slate-300 hover:text-teal-400">Honors</a>
+    <a href="mailto:sreekuttysanthosh30@gmail.com" class="block text-teal-400 font-semibold">Contact Me</a>
+  </div>
+</nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
+    <!-- Glow Effects -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-teal-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/3 right-10 w-[350px] h-[350px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-teal-500/30 text-teal-300 text-xs font-semibold tracking-wide uppercase shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+            M.Sc. Data Science & Bio AI Candidate
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+            Data Science <span class="gradient-text">& Bio AI</span>  <span class="text-teal-400">
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            Applying machine learning, generative AI, and data analytics to real-world biomedical and predictive engineering challenges.
+          </p>
+
+          <!-- Contact Pills -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 text-sm text-slate-300">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+              <i class="fa-solid fa-location-dot text-teal-400"></i> Kochi, Kerala, India
+            </span>
+            <button onclick="copyEmail('sreekuttysanthosh30@gmail.com')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-teal-500/50 hover:text-teal-300 transition-all cursor-pointer">
+              <i class="fa-solid fa-envelope text-teal-400"></i> sreekuttysanthosh30@gmail.com
+              <i class="fa-regular fa-copy text-xs opacity-60 ml-1"></i>
+            </button>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="#projects" class="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-teal-500/20 hover:shadow-teal-500/40 transition-all flex items-center gap-2">
+              <i class="fa-solid fa-diagram-project"></i> View Projects
+            </a>
+            <a href="#about" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 hover:border-slate-700 font-semibold px-6 py-3.5 rounded-xl transition-all flex items-center gap-2">
+              <i class="fa-solid fa-user-astronaut text-teal-400"></i> Read Background
+            </a>
+            <a href="https://www.linkedin.com/in/sreekuttysanthosh/" target="_blank" class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500/40 text-slate-300 hover:text-teal-400 transition-all" title="LinkedIn">
+              <i class="fa-brands fa-linkedin-in text-lg"></i>
+            </a>
+            <a href="https://github.com/sreekuttysanthosh" target="_blank" class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500/40 text-slate-300 hover:text-teal-400 transition-all" title="GitHub">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+       <!-- Right Side Meaningful Card -->
+<div class="lg:col-span-5">
+  <div class="glass-card rounded-2xl p-6 border border-slate-800 bg-slate-900/60 shadow-xl space-y-5">
+    
+    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+      <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Profile Snapshot</span>
+      <span class="text-xs text-slate-400">DUK Kerala</span>
+    </div>
+
+    <div class="space-y-3 text-sm">
+      <div class="flex items-start gap-3">
+        <div class="p-2 rounded-lg bg-teal-500/10 text-teal-400 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        </div>
+        <div>
+          <h4 class="font-medium text-white">Domain Core</h4>
+          <p class="text-xs text-slate-400">Bio AI, Multi-Omics, Pharmacogenomics & Healthcare Analytics</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <div>
+          <h4 class="font-medium text-white">Technical Toolkit</h4>
+          <p class="text-xs text-slate-400">Python, Streamlit, Git/GitHub, Scikit-Learn, Gemini API</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h4 class="font-medium text-white">Active Status</h4>
+          <p class="text-xs text-slate-400">Master's Candidate | Open for Data Science & AI Internships</p>
+        </div>
       </div>
     </div>
-    <aside class="hero-panel" aria-label="Profile snapshot"><div class="panel-top"><strong>PROFILE SNAPSHOT</strong><span>DUK · Kerala</span></div>
-      <div class="snapshot-item"><span class="snapshot-icon"><i class="fa-solid fa-flask"></i></span><div><b>Domain interests</b><small>Bio AI, multi-omics, pharmacogenomics and healthcare analytics</small></div></div>
-      <div class="snapshot-item"><span class="snapshot-icon" style="color:var(--lav);background:#8c73d81a"><i class="fa-solid fa-code"></i></span><div><b>Technical toolkit</b><small>Python, Pandas, NumPy, Scikit-learn, Streamlit, Git and BioPython</small></div></div>
-      <div class="snapshot-item"><span class="snapshot-icon" style="color:var(--blue);background:#4f8ee81a"><i class="fa-solid fa-graduation-cap"></i></span><div><b>Current chapter</b><small>M.Sc. Data Science & Bio AI · 2025–2027</small></div></div>
-      <div class="panel-bottom"><span>Kochi, Kerala, India</span><span class="status">Open to opportunities</span></div>
-    </aside>
-  </div></section>
 
-  <section class="section" id="about"><div class="wrap"><div class="eyebrow">ABOUT</div>
-    <div class="about-grid"><div><h2 style="font:800 clamp(2rem,4vw,3rem)/1.15 Manrope;letter-spacing:-.06em;margin:0 0 18px">Biology meets <span class="gradient">computation.</span></h2><p class="about-copy">My academic journey began in <strong>Zoology</strong>, where I built a foundation in biological systems and life sciences. I am now pursuing <strong>Data Science & Bio AI</strong>, learning to connect that domain understanding with programming, machine learning and computational research.</p><p class="about-copy">I enjoy exploring how data-driven approaches can support biomedical research, from molecular-level questions to practical analytical tools. I also value communication, collaboration and making complex ideas easier to understand.</p></div>
-      <div class="about-facts"><div class="fact"><i class="fa-solid fa-dna"></i><b>Life sciences</b><small>Zoology & biological foundations</small></div><div class="fact"><i class="fa-solid fa-brain"></i><b>Bio AI</b><small>Machine learning for biomedical data</small></div><div class="fact"><i class="fa-solid fa-people-group"></i><b>Community</b><small>Leadership, volunteering & outreach</small></div><div class="fact"><i class="fa-solid fa-pen-nib"></i><b>Communication</b><small>Writing, presenting & mentoring</small></div></div>
+    <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+      <span>Kochi, Kerala</span>
+      <span class="inline-flex items-center gap-1.5 text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Available 2026
+      </span>
     </div>
-    <div class="eyebrow" style="margin-top:58px">EDUCATION</div>
-    <div class="timeline" aria-label="Academic timeline">
-      <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">2025 — 2027 · EXPECTED</div><h3>M.Sc. Data Science & Bio AI</h3><p>Digital University Kerala (DUK)</p></div>
-      <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">2022 — 2025</div><h3>B.Sc. Zoology</h3><p>Sacred Heart College, Thevara</p></div>
-      <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">2020 — 2022</div><h3>Higher Secondary · Bio-Maths</h3><p>St. Teresa’s CGHSS, Ernakulam</p></div>
+
+  </div>
+</div>
+
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="section" id="academics" style="padding-top:25px"><div class="wrap"><div class="eyebrow">ACADEMICS & EXTRAS</div><p class="section-intro">A few milestones from my academic journey. Tap or click a card to turn it over and explore the extras.</p>
-    <div class="academic-grid">
-      <article class="flip-card" tabindex="0" role="button" aria-label="BSc Zoology card. Click to see extras"><div class="flip-inner"><div class="flip-face flip-front"><i class="fa-solid fa-dna flip-icon"></i><h3>B.Sc. Zoology</h3><div class="flip-date">2022 — 2025</div><p class="flip-desc">Sacred Heart College, Thevara<br><strong>CGPA: 8.60</strong></p><span class="flip-hint">Click to see extras ↗</span></div><div class="flip-face flip-back"><h3>Undergraduate extras</h3><ul><li>Foundation in zoology and life sciences.</li><li>Volunteer Teacher — U&i Trust (83.7 hours).</li><li>Executive Member & Emcee — Social Engagement Center.</li><li>Video Presenter — SH Vision Media & NSS outreach.</li></ul><span class="flip-hint">Click to return ↗</span></div></div></article>
-      <article class="flip-card" tabindex="0" role="button" aria-label="MSc Data Science and Bio AI card. Click to see extras"><div class="flip-inner"><div class="flip-face flip-front"><i class="fa-solid fa-laptop-code flip-icon" style="color:var(--blue)"></i><h3>M.Sc. Data Science & Bio AI</h3><div class="flip-date">2025 — 2027 · EXPECTED</div><p class="flip-desc">Digital University Kerala<br>Current postgraduate programme</p><span class="flip-hint">Click to see extras ↗</span></div><div class="flip-face flip-back"><h3>Current academic focus</h3><ul><li>Bio AI and multi-omics data integration.</li><li>Graph neural networks and molecular representations.</li><li>Healthcare analytics and explainable machine learning.</li><li>Pancreatic cancer drug-response research using PRISM data.</li><li>NEP SAARTHI — campus ambassador.</li></ul><span class="flip-hint">Click to return ↗</span></div></div></article>
-      <article class="flip-card" tabindex="0" role="button" aria-label="Higher Secondary card. Click to see extras"><div class="flip-inner"><div class="flip-face flip-front"><i class="fa-solid fa-book-open flip-icon" style="color:var(--lav)"></i><h3>Higher Secondary</h3><div class="flip-date">2020 — 2022</div><p class="flip-desc">St. Teresa’s CGHSS, Ernakulam<br><strong>Bio-Mathematics · 96.5%</strong></p><span class="flip-hint">Click to see extras ↗</span></div><div class="flip-face flip-back"><h3>Academic foundation</h3><ul><li>Science stream with Biology and Mathematics.</li><li>Early foundation in scientific learning and quantitative subjects.</li><li>Built the base for an interdisciplinary path into life sciences and data science.</li></ul><span class="flip-hint">Click to return ↗</span></div></div></article>
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-20 bg-slate-950/60 border-y border-slate-900 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl font-bold text-white tracking-tight">The Cross-Disciplinary Bridge</h2>
+        <div class="w-12 h-1 bg-teal-400 mx-auto mt-3 rounded-full"></div>
+        <p class="text-slate-400 mt-4 text-base">
+          Combining biological domain expertise with modern deep learning and data architecture to address critical challenges in precision medicine and biotechnology.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-teal-500/30 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-dna"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Life Sciences Foundation</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Graduated with an 8.6 CGPA in Zoology from Sacred Heart College, gaining strong domain knowledge in cell biology, molecular mechanics, and physiological systems necessary to interpret bioinformatics datasets realistically.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-indigo-500/30 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-network-wired"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Bio AI & Graph Neural Nets</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Currently advancing M.Sc. studies at Kerala Digital University (DUK). Research targets multi-omics integration, Graph Neural Networks (GNNs) for cold-drug response modeling, and molecular graph analysis.
+          </p>
+        </div>
+
+       <!-- Card 3 -->
+<div class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-teal-500/30 transition-all group">
+  <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+    <i class="fa-solid fa-robot"></i>
+  </div>
+  <h3 class="text-xl font-bold text-white mb-2">Machine Learning & Explainable AI</h3>
+  <p class="text-slate-400 text-sm leading-relaxed">
+    Applying core machine learning algorithms, model interpretability techniques, and foundational Generative AI concepts to build practical, transparent data science solutions.
+  </p>
+</div>
+
+      </div>
+
+    <!-- Education Timeline Bar (Vertical) -->
+<div class="mt-16 bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8">
+  <h3 class="text-lg font-bold text-white mb-8 flex items-center gap-2">
+    <i class="fa-solid fa-graduation-cap text-teal-400"></i> Academic Journey
+  </h3>
+
+  <!-- Vertical Timeline Container -->
+  <div class="relative border-l-2 border-teal-500/30 ml-3 pl-6 space-y-8">
+    
+    <!-- Item 1: M.Sc. -->
+    <div class="relative">
+      <div class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-teal-400 border-4 border-slate-900"></div>
+      <span class="text-xs font-mono text-teal-400 font-semibold">2025 – 2027 (Expected)</span>
+      <h4 class="text-sm font-bold text-white mt-1">M.Sc. Data Science & Bio AI</h4>
+      <p class="text-xs text-slate-400 mt-0.5">Digital University Kerala (DUK)</p>
+      <span class="inline-block mt-2 text-xs px-2 py-0.5 rounded bg-teal-500/10 text-teal-300 font-medium border border-teal-500/20">CGPA: 8.5</span>
     </div>
-  </div></section>
 
-  <section class="section" id="projects"><div class="wrap"><div class="eyebrow">PROJECTS / WORK</div><h2 style="font:800 clamp(1.9rem,4vw,2.7rem)/1.15 Manrope;letter-spacing:-.06em;margin:0 0 10px">Selected work & research</h2><p class="section-intro">A quick view of what I have been exploring. Open the plus button to see the project story, approach and tools.</p>
-    <div class="filter-row" id="projectFilters"><button class="filter active" data-filter="all">All projects</button><button class="filter" data-filter="bioai">Bio AI & multi-omics</button><button class="filter" data-filter="genai">GenAI / NLP</button><button class="filter" data-filter="ml">Predictive analytics</button></div>
-    <div class="project-grid">
-      <article class="project" data-category="bioai"><div class="project-top"><span class="project-status">Active research</span><span class="project-stack">PyTorch · PyG</span></div><h3>Pancreatic-GraphTCDR</h3><p class="project-sub">Cancer drug-response prediction</p><div class="project-links"><a class="github-link" href="https://github.com/sreekuttysanthosh" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div><div class="project-tags"><span class="tag">Graph Neural Networks</span><span class="tag">Multi-Omics</span><span class="tag">RDKit</span><span class="tag">PRISM</span></div><button class="project-open" aria-label="More about Pancreatic GraphTCDR" onclick="openProject('graphtcdr')"><i class="fa-solid fa-plus"></i></button></article>
-      <article class="project" data-category="genai"><div class="project-top"><span class="project-status">Live demo</span><span class="project-stack">Gemini · Streamlit</span></div><h3>Biomedical Literature Assistant</h3><p class="project-sub">AI-powered research & summarization</p><div class="project-links"><a href="https://biomedicalliteratureassistant-ck3kw2cgmrdnjxfrsoizts.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live app</a><a class="github-link" href="https://github.com/sreekuttysanthosh/Biomedical_Literature_Assistant" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a></div><div class="project-tags"><span class="tag">Google Gemini API</span><span class="tag">BioPython</span><span class="tag">PubMed Entrez</span><span class="tag">Streamlit</span></div><button class="project-open" aria-label="More about Biomedical Literature Assistant" onclick="openProject('literature')"><i class="fa-solid fa-plus"></i></button></article>
-      <article class="project" data-category="ml"><div class="project-top"><span class="project-status">Live app</span><span class="project-stack">Python · Scikit-learn</span></div><h3>Industrial Machine Failure Prediction</h3><p class="project-sub">Predictive maintenance workflow</p><div class="project-links"><a href="https://industrial-machine-failure-prediction-pmsvbmeue5ifk6qrcuahtc.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live app</a><a class="github-link" href="https://github.com/sreekuttysanthosh/Industrial-Machine-Failure-Prediction" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a></div><div class="project-tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">Streamlit</span></div><button class="project-open" aria-label="More about Industrial Machine Failure Prediction" onclick="openProject('failure')"><i class="fa-solid fa-plus"></i></button></article>
+    <!-- Item 2: B.Sc. -->
+    <div class="relative">
+      <div class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 border-4 border-slate-900"></div>
+      <span class="text-xs font-mono text-indigo-400 font-semibold">2022 – 2025</span>
+      <h4 class="text-sm font-bold text-white mt-1">B.Sc. Zoology</h4>
+      <p class="text-xs text-slate-400 mt-0.5">Sacred Heart College, Thevara</p>
+      <span class="inline-block mt-2 text-xs px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 font-medium border border-indigo-500/20">CGPA: 8.60</span>
     </div>
-  </div></section>
 
-  <section class="section" id="experience"><div class="wrap"><div class="eyebrow">EXPERIENCE & TRAINING</div><h2 style="font:800 clamp(1.9rem,4vw,2.7rem)/1.15 Manrope;letter-spacing:-.06em;margin:0 0 30px">Learning through practice</h2>
-    <div class="experience-list">
-      <article class="experience"><div class="exp-head"><div><h3>Machine Learning Intern</h3><div class="org">LearnDepth</div></div><time>Aug 2026 — Sep 2026</time></div><p>Completed a learning-based ML internship, gaining hands-on exposure to core algorithms, model validation, supervised pipelines, coding exercises and dataset-cleaning workflows.</p><button class="text-link" onclick="openCertificate('Machine Learning Internship Certificate — LearnDepth','assets/certificates/Sreekutty Santhosh - Certificate.pdf')">View certificate ↗</button></article>
-      <article class="experience"><div class="exp-head"><div><h3>Artificial Intelligence Trainee</h3><div class="org">Edunet Foundation · AICTE & IBM SkillsBuild</div></div><time>Aug 2026 — Sep 2026</time></div><p>Completed six weeks of structured AI training, gaining exposure to AI workflows, foundational neural networks and practical learning modules.</p><button class="text-link" onclick="openCertificate('AI Training Certificate — Edunet & IBM SkillsBuild','assets/certificates/AICTE B3 - CC-101.pdf')">View certificate ↗</button></article>
+    <!-- Item 3: Class 12th -->
+    <div class="relative">
+      <div class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-500 border-4 border-slate-900"></div>
+      <span class="text-xs font-mono text-slate-400 font-semibold">2020 – 2022</span>
+      <h4 class="text-sm font-bold text-white mt-1">Class 12th (Bio Maths)</h4>
+      <p class="text-xs text-slate-400 mt-0.5">St. Teresa’s CGHSS, Ernakulam</p>
+      <span class="inline-block mt-2 text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium border border-slate-700">96.5%</span>
     </div>
-  </div></section>
 
+  </div>
+</div>
 
-  <section class="section" id="skills"><div class="wrap"><div class="eyebrow">SKILLS & TOOLKIT</div><h2 style="font:800 clamp(1.9rem,4vw,2.7rem)/1.15 Manrope;letter-spacing:-.06em;margin:0 0 10px">Things I work with</h2><p class="section-intro">A growing toolkit across life sciences, data analysis, machine learning and programming.</p>
-    <div class="skill-grid">
-      <div class="skill-group"><div class="skill-title"><i class="fa-solid fa-dna"></i>Bio-AI & Bioinformatics</div><div class="skill-list"><span>BioPython</span><span>PubMed API</span><span>RDKit</span><span>SMILES</span><span>NGS data basics</span><span>Sequence analysis</span><span>BLAST</span></div></div>
-      <div class="skill-group"><div class="skill-title"><i class="fa-solid fa-brain"></i>Machine Learning</div><div class="skill-list"><span>Scikit-learn</span><span>ML algorithms</span><span>Model evaluation</span><span>Feature selection</span><span>SHAP basics</span><span>Deep learning foundations</span></div></div>
-      <div class="skill-group"><div class="skill-title"><i class="fa-solid fa-wand-magic-sparkles"></i>GenAI & Tools</div><div class="skill-list"><span>Gemini API</span><span>Prompt engineering</span><span>Streamlit</span><span>Git</span><span>GitHub</span><span>VS Code</span></div></div>
-      <div class="skill-group"><div class="skill-title"><i class="fa-solid fa-code"></i>Programming & Data</div><div class="skill-list"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Data cleaning</span><span>ETL basics</span></div></div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="section" id="leadership"><div class="wrap"><div class="eyebrow">LEADERSHIP & COMMUNITY</div><h2 class="section-heading">Contributing beyond the classroom</h2><p class="section-intro">Turn a card to explore the roles, people and community experiences that have shaped my journey.</p>
-    <div class="lead-flip-grid">
-      <article class="lead-flip" tabindex="0" role="button" aria-label="NEP SAARTHI card. Click to see details"><div class="lead-flip-inner"><div class="lead-face lead-front"><div class="lead-meta"><span>Ongoing</span><span>Digital University Kerala</span></div><i class="fa-solid fa-bullhorn"></i><h3>NEP SAARTHI</h3><div class="org">Campus Ambassador · National Education Policy 2020</div><span class="flip-hint">Turn to explore ↗</span></div><div class="lead-face lead-back"><span class="scribble">student engagement</span><h3>NEP SAARTHI</h3><p>Supporting student engagement and awareness around National Education Policy 2020 initiatives at the university.</p><span class="flip-hint">Click to return ↗</span></div></div></article>
-      <article class="lead-flip" tabindex="0" role="button" aria-label="Volunteer Teacher card. Click to see details"><div class="lead-flip-inner"><div class="lead-face lead-front"><div class="lead-meta"><span>Jun 2023 — Mar 2024</span><span>U&i Trust</span></div><i class="fa-solid fa-chalkboard-user"></i><h3>Volunteer Teacher</h3><div class="org">83.7 hours of educational service</div><span class="flip-hint">Turn to explore ↗</span></div><div class="lead-face lead-back"><span class="scribble">sharing what I know</span><h3>Volunteer teaching</h3><p>Mentored students in foundational English and Mathematics, creating structured learning plans and simplifying complex topics.</p><button class="text-link" onclick="event.stopPropagation();openCertificate('U&i Volunteer Teacher Certificate','assets/certificates/KPAAM Sreekutty Santhosh.jpg')">View certificate ↗</button><span class="flip-hint">Click to return ↗</span></div></div></article>
-      <article class="lead-flip" tabindex="0" role="button" aria-label="Executive Member and Emcee card. Click to see details"><div class="lead-flip-inner"><div class="lead-face lead-front"><div class="lead-meta"><span>Event hosting & organising</span><span>DUK SEC</span></div><i class="fa-solid fa-people-group"></i><h3>Executive Member & Emcee</h3><div class="org">Social Engagement Center</div><span class="flip-hint">Turn to explore ↗</span></div><div class="lead-face lead-back"><span class="scribble">bringing people together</span><h3>Campus events</h3><p>Coordinated university activities and hosted campus events including DUK InnoFest ’25 and SEC Connect.</p><a class="text-link" href="https://lnkd.in/p/gs2yFbDP" target="_blank" rel="noopener">View InnoFest post ↗</a><span class="flip-hint">Click to return ↗</span></div></div></article>
-      <article class="lead-flip" tabindex="0" role="button" aria-label="Video Presenter card. Click to see details"><div class="lead-flip-inner"><div class="lead-face lead-front"><div class="lead-meta"><span>May 2024</span><span>Sacred Heart College</span></div><i class="fa-solid fa-video"></i><h3>Video Presenter</h3><div class="org">SH Vision Media & NSS Outreach</div><span class="flip-hint">Turn to explore ↗</span></div><div class="lead-face lead-back"><span class="scribble">creative communication</span><h3>Community storytelling</h3><p>Presented digital outreach content for the “Hrudyaramam” community project under the National Service Scheme.</p><a class="text-link" href="https://www.instagram.com/shvision_shcthevara/reel/C66HDpAPQky/" target="_blank" rel="noopener">Watch presented reel ↗</a><span class="flip-hint">Click to return ↗</span></div></div></article>
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <h2 class="text-3xl font-bold text-white tracking-tight">Featured Projects & Research</h2>
+          <p class="text-slate-400 mt-2 text-sm max-w-xl">
+            Explore active research, machine learning frameworks, and deployed GenAI tooling.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="project-filters">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-teal-500 text-slate-950 transition-all">All Projects</button>
+          <button data-filter="bioai" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition-all">Bio AI & Multi-Omics</button>
+          <button data-filter="genai" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition-all">GenAI / NLP</button>
+          <button data-filter="ml" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:text-white border border-slate-800 transition-all">Predictive Analytics</button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- PROJECT 1: Pancreatic-GraphTCDR -->
+        <div class="project-card glass-card rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between" data-category="bioai">
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold">
+                <i class="fa-solid fa-flask text-[10px]"></i> Active Research
+              </span>
+              <span class="text-xs text-slate-500 font-mono">PyTorch / PyG</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2 hover:text-teal-400 transition-colors">
+              Pancreatic-GraphTCDR
+            </h3>
+            <p class="text-xs font-semibold text-teal-400 mb-3">Cancer Drug Response Prediction via Graph Neural Networks</p>
+
+            <p class="text-slate-400 text-sm line-clamp-3 mb-6 leading-relaxed">
+              Developing a graph-based deep learning framework for cancer drug-response prediction using multi-omics data and molecular drug structures, with specific emphasis on cold-drug generalization.
+            </p>
+
+            <!-- Tech Pills -->
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">Graph Neural Nets</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">Multi-Omics</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">RDKit</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">PRISM Dataset</span>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between mt-auto">
+            <button onclick="openProjectModal('graphtcdr')" class="text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1.5 py-2">
+              Deep Dive & Architecture <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+            <a href="https://github.com" target="_blank" class="text-slate-400 hover:text-white text-sm" title="GitHub Repo">
+              <i class="fa-brands fa-github"></i>
+            </a>
+          </div>
+        </div>
+
+    <!-- PROJECT 2: Biomedical Literature Assistant -->
+<div class="project-card glass-card rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between" data-category="genai">
+  <div class="p-6">
+    <div class="flex items-center justify-between mb-4">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+        <i class="fa-solid fa-circle-check text-[10px]"></i> Live Demo
+      </span>
+      <span class="text-xs text-slate-500 font-mono">Gemini / Streamlit</span>
     </div>
-  </div></section>
 
-  <section class="section" id="honors"><div class="wrap"><div class="eyebrow">HONORS & CERTIFICATIONS</div><div class="honor-list">
-    <article class="honor"><span class="honor-icon"><i class="fa-solid fa-medal"></i></span><div><h3>1st Place — NEP Poster Competition</h3><p>National Education Policy Poster Design & Presentation Competition, Digital University Kerala.</p></div><button onclick="openCertificate('1st Place — NEP Poster Competition','assets/certificates/1755709649488.jpg')">View ↗</button></article>
-    <article class="honor"><span class="honor-icon"><i class="fa-solid fa-microphone"></i></span><div><h3>2nd Prize — Inter-Collegiate Public Speaking</h3><p>“Spit It Out” public speaking competition, Sacred Heart College, Thevara.</p></div><button onclick="openCertificate('2nd Prize — Inter-Collegiate Public Speaking','assets/certificates/1751744367119.jpg')">View ↗</button></article>
-    <article class="honor"><span class="honor-icon"><i class="fa-solid fa-lightbulb"></i></span><div><h3>Top 30 — Ideathon Innovation Mela 2025</h3><p>Selected in the “Idea for Impact” track for pitching Momentum.</p></div><button onclick="openCertificate('Top 30 — Ideathon Innovation Mela 2025','assets/certificates/1758544135286.jpg')">View ↗</button></article>
-    <article class="honor"><span class="honor-icon"><i class="fa-solid fa-certificate"></i></span><div><h3>Professional Coursework & Track Certifications</h3><p>IBM Git and GitHub · IBM AI Fundamentals · Data Analytics Specialization Track.</p><div class="modal-actions"><a href="javascript:void(0)" onclick="openCertificate('IBM — Getting Started with Git and GitHub','assets/certificates/1784308232059.jpg')">Git & GitHub ↗</a><a href="javascript:void(0)" onclick="openCertificate('IBM — AI Fundamentals','assets/certificates/1787749554501.png')">AI Fundamentals ↗</a><a href="javascript:void(0)" onclick="openCertificate('Data Analytics Specialization Track','assets/certificates/1781761027328.jpg')">Data Analytics ↗</a></div></div></article>
-  </div></div></section>
+    <h3 class="text-xl font-bold text-white mb-2 hover:text-teal-400 transition-colors">
+      Biomedical Literature Assistant
+    </h3>
+    <p class="text-xs font-semibold text-indigo-400 mb-3">AI-Powered Research & Summarization Tool</p>
 
-  <section class="section" id="interests"><div class="wrap"><div class="eyebrow">INTERESTS & LITTLE JOYS</div><h2 class="section-heading">A little beyond the résumé</h2><p class="section-intro">The personal and creative things I enjoy making time for.</p>
-    <div class="interest-shell"><div class="interest-track" id="interestTrack">
-      <article class="interest-card"><span class="scribble">quiet moments</span><h3>Reading & discovering</h3><p>Making time for reading, exploring new ideas and following curiosity beyond my coursework.</p><i class="fa-solid fa-book-open"></i></article>
-      <article class="interest-card"><span class="scribble">creative side</span><h3>Writing & journaling</h3><p>Enjoying words, reflection and creative ways to express thoughts and experiences.</p><i class="fa-solid fa-pen-nib"></i></article>
-      <article class="interest-card"><span class="scribble">on the mic</span><h3>Public speaking & hosting</h3><p>Taking part in presentations, emceeing and communicating ideas with an audience.</p><i class="fa-solid fa-microphone-lines"></i></article>
-      <article class="interest-card"><span class="scribble">people matter</span><h3>Community & volunteering</h3><p>Staying connected through mentoring, educational outreach and activities that bring people together.</p><i class="fa-solid fa-hands-holding-circle"></i></article>
-      <article class="interest-card"><span class="scribble">curious by nature</span><h3>Creative learning</h3><p>Exploring new tools, visual ideas and small creative projects that combine learning with making.</p><i class="fa-solid fa-lightbulb"></i></article>
-    </div></div><div class="interest-controls"><button class="round-control" id="interestPrev" aria-label="Previous interest"><i class="fa-solid fa-chevron-left"></i></button><button class="round-control" id="interestNext" aria-label="Next interest"><i class="fa-solid fa-chevron-right"></i></button></div>
-  </div></section>
+    <p class="text-slate-400 text-sm line-clamp-3 mb-6 leading-relaxed">
+      An AI-assisted research application integrating Python, PubMed API, BioPython, and Google Gemini to fetch and summarize medical research articles.
+    </p>
 
-  <section class="section" id="cv"><div class="wrap"><div class="eyebrow">CURRICULUM VITAE</div><div class="cv-card"><div class="cv-symbol"><i class="fa-regular fa-file-lines"></i></div><h3>Sreekutty Santhosh</h3><p class="mono">Curriculum Vitae</p><div class="cv-tags"><span>Bioinformatics</span><span>Data Analysis</span><span>Python & ML</span><span>Biomedical Research</span></div><p class="cv-note">My updated CV is being prepared. Please check back soon.</p></div></div></section>
+    <!-- Tech Pills -->
+    <div class="flex flex-wrap gap-1.5 mb-6">
+      <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">Google Gemini API</span>
+      <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">BioPython</span>
+      <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">PubMed Entrez</span>
+      <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">Streamlit</span>
+    </div>
+  </div>
 
-  <section class="section" id="contact"><div class="wrap"><div class="eyebrow">CONTACT</div><div class="contact-grid"><div><h2 class="contact-title">Let’s connect.</h2><p class="contact-copy">Open to conversations around Bio AI, data science, biomedical research, internships and collaborative projects.</p></div><div class="contact-links"><a class="contact-link" href="mailto:sreekuttysanthosh30@gmail.com"><span><i class="fa-regular fa-envelope"></i>Email me</span><i class="fa-solid fa-arrow-right"></i></a><a class="contact-link" href="https://www.linkedin.com/in/sreekuttysanthosh/" target="_blank" rel="noopener"><span><i class="fa-brands fa-linkedin-in"></i>LinkedIn</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="contact-link" href="https://github.com/sreekuttysanthosh" target="_blank" rel="noopener"><span><i class="fa-brands fa-github"></i>GitHub</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></div></section>
-</main>
-<footer><div class="wrap footer-row"><span>© <span id="year"></span> Sreekutty Santhosh. All rights reserved.</span><span>Kochi, Kerala, India · <a href="mailto:sreekuttysanthosh30@gmail.com">sreekuttysanthosh30@gmail.com</a></span><span>Made with curiosity & code.</span></div></footer>
+  <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between mt-auto">
+    <div class="flex items-center gap-4">
+      <a href="https://biomedicalliteratureassistant-ck3kw2cgmrdnjxfrsoizts.streamlit.app/" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1.5 py-2">
+        Open App <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+      </a>
+      <button onclick="openProjectModal('litassistant')" class="text-xs font-medium text-slate-400 hover:text-slate-200 py-2 cursor-pointer">
+        Details
+      </button>
+    </div>
+    <a href="https://github.com/sreekuttysanthosh/Biomedical_Literature_Assistant" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="text-slate-400 hover:text-white text-sm" 
+       title="GitHub Repo">
+      <i class="fa-brands fa-github"></i>
+    </a>
+  </div>
+</div>
 
-<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="modal-close" onclick="closeModal('projectModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button><div id="projectModalContent"></div></div></div>
-<div class="modal" id="certificateModal" role="dialog" aria-modal="true" aria-labelledby="certificateTitle"><div class="modal-box"><button class="modal-close" onclick="closeCertificate()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button><div class="modal-kicker">DOCUMENT VIEWER</div><h2 id="certificateTitle">Certificate</h2><iframe class="cert-frame" id="certificateFrame" title="Certificate preview"></iframe><div class="modal-actions"><a id="certificateOpen" href="#" target="_blank" rel="noopener">Open in new tab ↗</a></div></div></div>
+     <!-- PROJECT 3: Industrial Machine Failure Prediction -->
+<div class="project-card glass-card rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between" data-category="ml">
+  <div class="p-6">
+    <div class="flex items-center justify-between mb-4">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+        <i class="fa-solid fa-circle-check text-[10px]"></i> Live App
+      </span>
+      <span class="text-xs text-slate-500 font-mono">Python / Scikit-Learn</span>
+    </div>
+
+    <h3 class="text-xl font-bold text-white mb-2 hover:text-teal-400 transition-colors">
+      Industrial Machine Failure Prediction
+    </h3>
+    <p class="text-xs font-semibold text-teal-400 mb-3">Predictive Maintenance Workflow</p>
+
+    <p class="text-slate-400 text-sm line-clamp-3 mb-6 leading-relaxed">
+      A machine learning project designed to predict equipment failures, covering data preprocessing, handling class imbalance, model evaluation, and feature analysis.
+    </p>
+
+    <!-- Tech Pills -->
+    <div class="flex flex-wrap gap-1.5 mb-6">
+      <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">Python</span>
+      <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">Scikit-Learn</span>
+      <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">Pandas</span>
+      <span class="px-2 py-0.5 text-[11px] rounded bg-slate-800 text-slate-300 font-mono">Streamlit</span>
+    </div>
+  </div>
+
+  <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between mt-auto">
+    <div class="flex items-center gap-4">
+      <a href="https://industrial-machine-failure-prediction-pmsvbmeue5ifk6qrcuahtc.streamlit.app/" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1.5 py-2">
+        Open App <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+      </a>
+      <button onclick="openProjectModal('failurepred')" class="text-xs font-medium text-slate-400 hover:text-slate-200 py-2">
+        Details
+      </button>
+    </div>
+    <a href="https://github.com/sreekuttysanthosh/Industrial-Machine-Failure-Prediction" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="text-slate-400 hover:text-white text-sm" 
+       title="GitHub Repo">
+      <i class="fa-brands fa-github"></i>
+    </a>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+<!-- CORE COMPETENCIES / SKILLS SECTION -->
+<section id="skills" class="py-20 bg-slate-950/60 border-y border-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl font-bold text-white tracking-tight">Core Competencies & Tech Stack</h2>
+      <div class="w-12 h-1 bg-teal-400 mx-auto mt-3 rounded-full"></div>
+      <p class="text-slate-400 mt-4 text-sm">
+        Technical toolkit bridging life sciences, machine learning workflows, software tools, and data analytics.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Category 1: Bio-AI & Multi-Omics -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-800">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-teal-500/10 text-teal-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-vial"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">Bio-AI & Multi-Omics</h3>
+        </div>
+        <div class="space-y-2">
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>BioPython & PubMed API</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>RDKit & SMILES Descriptors</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>NGS Data (FASTQ / BAM / VCF)</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Sequence Analysis & BLAST</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 2: Machine Learning & Analytics -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-800">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">Machine Learning</h3>
+        </div>
+        <div class="space-y-2">
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Scikit-Learn & Algorithms</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Model Interpretability (SHAP)</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Feature Selection & Scaling</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Model Evaluation & Metrics</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 3: Applied GenAI & Tooling -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-800">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">GenAI & Tools</h3>
+        </div>
+        <div class="space-y-2">
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Google Gemini API</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Prompt Engineering</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Streamlit Web Dashboards</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Git, GitHub & VS Code</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 4: Programming & Data Processing -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-800">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">Programming & Data</h3>
+        </div>
+        <div class="space-y-2">
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Python (OOP & Scripting)</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Pandas & NumPy</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Matplotlib & Seaborn</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+          <div class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+            <span>Data Cleaning & ETL Basics</span>
+            <i class="fa-solid fa-check text-teal-400 text-[10px]"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- EXPERIENCE & TRAININGS TIMELINE -->
+<section id="experience" class="py-20 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl font-bold text-white tracking-tight">Internships & Industry Training</h2>
+      <div class="w-12 h-1 bg-teal-400 mx-auto mt-3 rounded-full"></div>
+      <p class="text-slate-400 mt-4 text-sm">
+        Hands-on training, industry exposure, and applied learning programs.
+      </p>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-6">
+      
+      <!-- Experience Card 1: LearnDepth -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-800 relative pl-8 border-l-4 border-l-teal-400 hover:border-teal-500/30 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+          <h3 class="text-lg font-bold text-white">Machine Learning Intern</h3>
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-teal-400 border border-slate-700 w-max">
+            Aug 2026 – Sep 2026
+          </span>
+        </div>
+        <div class="text-sm font-semibold text-teal-300 mb-3">LearnDepth</div>
+        
+        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed mb-5">
+          <li>Completed a learning-based ML internship, gaining hands-on exposure to core algorithms, model validation, and supervised pipelines.</li>
+          <li>Applied algorithmic concepts through practical coding exercises and dataset cleaning workflows.</li>
+        </ul>
+
+        <!-- Action Button -->
+        <button onclick="openCertificateModal('Machine Learning Internship Certificate - LearnDepth', 'assets/certificates/Sreekutty Santhosh - Certificate.pdf')" 
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-teal-500/10 text-teal-400 border border-teal-500/20 text-xs font-semibold hover:bg-teal-500/20 transition-colors cursor-pointer">
+          <i class="fa-solid fa-award"></i>
+          <span>View Certificate</span>
+        </button>
+      </div>
+
+      <!-- Experience Card 2: Edunet / IBM -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-800 relative pl-8 border-l-4 border-l-indigo-500 hover:border-indigo-500/30 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+          <h3 class="text-lg font-bold text-white">Artificial Intelligence Trainee</h3>
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-slate-800 text-indigo-400 border border-slate-700 w-max">
+            Aug 2026 – Sep 2026
+          </span>
+        </div>
+        <div class="text-sm font-semibold text-indigo-300 mb-3">Edunet Foundation (AICTE & IBM SkillsBuild)</div>
+        
+        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed mb-5">
+          <li>Completed 6 weeks of intensive structured AI training in collaboration with AICTE and IBM SkillsBuild.</li>
+          <li>Gained hands-on knowledge in AI workflows, foundational neural networks, and practical learning modules.</li>
+        </ul>
+
+        <!-- Action Button -->
+        <button onclick="openCertificateModal('AI Training Certificate - Edunet & IBM SkillsBuild', 'assets/certificates/AICTE B3 - CC-101.pdf')" 
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold hover:bg-indigo-500/20 transition-colors cursor-pointer">
+          <i class="fa-solid fa-award"></i>
+          <span>View Certificate</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <<!-- LEADERSHIP, VOLUNTEERING & MEDIA ENGAGEMENTS -->
+<section id="leadership" class="py-20 bg-slate-950/40 border-t border-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl font-bold text-white tracking-tight">Leadership, Volunteering & Media Engagements</h2>
+      <div class="w-12 h-1 bg-teal-400 mx-auto mt-3 rounded-full"></div>
+      <p class="text-slate-400 mt-4 text-sm">
+        Community outreach, event hosting, public speaking, and educational volunteer initiatives.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      
+      <!-- Card 1: NEP SAARTHI -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20">
+              Ongoing
+            </span>
+            <span class="text-xs text-slate-500">Digital University Kerala</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">NEP SAARTHI</h3>
+          <p class="text-xs text-teal-400 font-medium mb-3">Campus Ambassador — National Education Policy 2020</p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Actively driving student engagement and building awareness around National Education Policy (NEP) 2020 initiatives across Kerala Digital University.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: U&i Volunteer Teacher -->
+      <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              Jun 2023 – Mar 2024
+            </span>
+            <span class="text-xs text-slate-500">U&i Trust</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Volunteer Teacher</h3>
+          <p class="text-xs text-teal-400 font-medium mb-3">83.7 Hours of Educational Service</p>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Educated and mentored students in foundational English and Mathematics, creating structured learning plans and simplifying complex topics for young learners.
+          </p>
+        </div>
+        <button onclick="openCertificateModal('U&i Volunteer Teacher Certificate (83.7 Hours)', 'assets/certificates/KPAAM Sreekutty Santhosh.jpg')" 
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-teal-500/10 text-teal-400 border border-teal-500/20 text-xs font-semibold hover:bg-teal-500/20 transition-colors w-max cursor-pointer">
+  <i class="fa-solid fa-award"></i>
+  <span>View Volunteer Certificate</span>
+</button>
+      </div>
+
+      <!-- Card 3: Executive Member - Social Engagement Center -->
+<div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+  <div>
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+        Event Hosting & Organizing
+      </span>
+      <span class="text-xs text-slate-500">DUK SEC</span>
+    </div>
+    <h3 class="text-lg font-bold text-white mb-1">Executive Member & Emcee</h3>
+    <p class="text-xs text-teal-400 font-medium mb-3">Social Engagement Center (SEC)</p>
+    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+      Coordinated university activities and hosted major campus events including <strong>DUK InnoFest '25</strong> (Institution's Innovation Council) and <strong>SEC Connect</strong>.
+    </p>
+  </div>
+
+  <!-- Direct Link to DUK InnoFest LinkedIn Post -->
+  <a href="https://lnkd.in/p/gs2yFbDP" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-teal-500/10 text-teal-400 border border-teal-500/20 text-xs font-semibold hover:bg-teal-500/20 transition-colors w-max">
+    <i class="fa-brands fa-linkedin"></i>
+    <span>View InnoFest '25 Post</span>
+  </a>
+</div>
+
+     <!-- Card 4: Video Presenter - SH Vision -->
+<div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+  <div>
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+        May 2024
+      </span>
+      <span class="text-xs text-slate-500">SH College Thevara</span>
+    </div>
+    <h3 class="text-lg font-bold text-white mb-1">Video Presenter</h3>
+    <p class="text-xs text-teal-400 font-medium mb-3">SH Vision Media & NSS Outreach</p>
+    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+      Led digital outreach and anchor presentation for the <em>"Hrudyaramam"</em> community project under the National Service Scheme (NSS) at Sacred Heart College.
+    </p>
+  </div>
+
+  <!-- Reel Link Button -->
+  <a href="https://www.instagram.com/shvision_shcthevara/reel/C66HDpAPQky/" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-pink-500/10 text-pink-400 border border-pink-500/20 text-xs font-semibold hover:bg-pink-500/20 transition-colors w-max">
+    <i class="fa-brands fa-instagram"></i>
+    <span>Watch Presented Reel</span>
+  </a>
+</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HONORS, AWARDS & CERTIFICATIONS SECTION -->
+<section id="honors" class="py-16 bg-slate-950/60 border-t border-slate-900">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <h2 class="text-2xl font-bold text-white tracking-tight mb-8 flex items-center gap-3">
+      <i class="fa-solid fa-trophy text-amber-400"></i>
+      <span>Honors, Awards & Certifications</span>
+    </h2>
+
+    <div class="space-y-4">
+      
+      <!-- Award 1: NEP Poster Competition (1st Place) -->
+      <div class="glass-card p-5 rounded-2xl border border-slate-800 flex items-start justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 text-lg mt-0.5">
+            <i class="fa-solid fa-medal"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">1st Place — NEP Poster Competition</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Secured 1st Place in the National Education Policy (NEP) Poster Design & Presentation Competition at Digital University Kerala.
+            </p>
+          </div>
+        </div>
+        <button onclick="openCertificateModal('1st Place — NEP Poster Competition', 'assets/certificates/1755709649488.jpg')" 
+                class="px-3 py-1 rounded-lg bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-semibold transition-colors cursor-pointer shrink-0">
+          View
+        </button>
+      </div>
+
+      <!-- Award 2: Public Speaking (2nd Prize - Spit It Out) -->
+      <div class="glass-card p-5 rounded-2xl border border-slate-800 flex items-start justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 text-lg mt-0.5">
+            <i class="fa-solid fa-microphone"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">2nd Prize — Inter-Collegiate Public Speaking</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Won 2nd Prize in the "Spit It Out" Inter-Collegiate Public Speaking Competition during undergraduate studies at Sacred Heart College, Thevara.
+            </p>
+          </div>
+        </div>
+        <button onclick="openCertificateModal('2nd Prize — Inter-Collegiate Public Speaking', 'assets/certificates/1751744367119.jpg')" 
+                class="px-3 py-1 rounded-lg bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-semibold transition-colors cursor-pointer shrink-0">
+          View
+        </button>
+      </div>
+
+      <!-- Award 3: Ideathon Top 30 -->
+      <div class="glass-card p-5 rounded-2xl border border-slate-800 flex items-start justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center shrink-0 text-lg mt-0.5">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Top 30 — Ideathon Innovation Mela 2025</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Selected among the Top 30 teams in the "Idea for Impact" track at Innovation Mela 2025 for pitching <em>Momentum</em>.
+            </p>
+          </div>
+        </div>
+        <button onclick="openCertificateModal('Top 30 — Ideathon Innovation Mela 2025', 'assets/certificates/1758544135286.jpg')" 
+                class="px-3 py-1 rounded-lg bg-teal-500/10 text-teal-400 hover:bg-teal-500/20 text-xs font-semibold transition-colors cursor-pointer shrink-0">
+          View
+        </button>
+      </div>
+
+      <!-- Interactive Industry Certifications Box -->
+      <div class="glass-card p-5 rounded-2xl border border-slate-800 flex items-start gap-4">
+        <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center shrink-0 text-lg mt-0.5">
+          <i class="fa-solid fa-certificate"></i>
+        </div>
+        <div class="w-full">
+          <h3 class="text-base font-bold text-white mb-4">Professional Coursework & Track Certifications</h3>
+          
+          <div class="space-y-2.5">
+            
+            <!-- Git & GitHub -->
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <span class="text-xs text-slate-300">Getting Started with Git and GitHub — <em class="text-slate-400">IBM</em></span>
+              <button onclick="openCertificateModal('Git and GitHub — IBM', 'assets/certificates/1784308232059.jpg')" 
+                      class="px-3 py-1 rounded-lg bg-teal-500/10 text-teal-400 hover:bg-teal-500/20 text-xs font-semibold transition-colors cursor-pointer shrink-0 ml-4">
+                View
+              </button>
+            </div>
+
+            <!-- AI Fundamentals -->
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <span class="text-xs text-slate-300">AI Fundamentals: Foundations for AI — <em class="text-slate-400">IBM</em></span>
+              <button onclick="openCertificateModal('AI Fundamentals — IBM', 'assets/certificates/1787749554501.png')" 
+                      class="px-3 py-1 rounded-lg bg-teal-500/10 text-teal-400 hover:bg-teal-500/20 text-xs font-semibold transition-colors cursor-pointer shrink-0 ml-4">
+                View
+              </button>
+            </div>
+
+            <!-- Data Analytics Specialization Track -->
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <span class="text-xs text-slate-300">Data Analytics Specialization Track</span>
+              <button onclick="openCertificateModal('Data Analytics Specialization Track', 'assets/certificates/1781761027328.jpg')" 
+                      class="px-3 py-1 rounded-lg bg-teal-500/10 text-teal-400 hover:bg-teal-500/20 text-xs font-semibold transition-colors cursor-pointer shrink-0 ml-4">
+                View
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+           
+<!-- FOOTER -->
+<footer class="py-8 bg-slate-950 border-t border-slate-900 text-xs text-slate-400">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    
+    <p class="font-medium text-slate-300">© 2026 Sreekutty Santhosh. All rights reserved.</p>
+
+    <div class="flex items-center gap-2 text-slate-400">
+      <span>Kochi, Kerala, India</span>
+      <span class="text-slate-700">•</span>
+      <a href="mailto:sreekuttysanthosh30@gmail.com" class="hover:text-teal-400 transition-colors">
+        sreekuttysanthosh30@gmail.com
+      </a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="https://www.linkedin.com/in/sreekuttysanthosh" target="_blank" rel="noopener noreferrer" class="hover:text-teal-400 transition-colors" title="LinkedIn">
+        <i class="fa-brands fa-linkedin text-base"></i>
+      </a>
+      <a href="https://github.com/sreekuttysanthosh" target="_blank" rel="noopener noreferrer" class="hover:text-teal-400 transition-colors" title="GitHub">
+        <i class="fa-brands fa-github text-base"></i>
+      </a>
+    </div>
+
+  </div>
+</footer>
+  <!-- PROJECT MODAL POPUP -->
+  <div id="project-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar p-6 relative shadow-2xl">
+      
+      <!-- Close Button -->
+      <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="modal-content">
+        <!-- Dynamic Content Injected Here -->
+      </div>
+    </div>
+  </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+      </div>
+    </div>
+
+  </div>
+</div>
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Copy Email Toast
+    function copyEmail(email) {
+      const el = document.createElement('textarea');
+      el.value = email;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Project Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Reset button states
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-teal-500', 'text-slate-950');
+          b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+        });
+
+        // Set active button
+        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+        btn.classList.add('bg-teal-500', 'text-slate-950');
+
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Project Modal Data & Handler
+    const projectDetails = {
+      graphtcdr: {
+        title: "Pancreatic-GraphTCDR — Cancer Drug Response Prediction",
+        tagline: "Graph Neural Networks & Multi-Omics Integration for Pharmacogenomics",
+        badge: "Active Research / In Development",
+        badgeClass: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+        star: {
+          situation: "Pancreatic cancer exhibits extreme resistance to standard therapeutics and high inter-patient heterogeneity, rendering traditional predictive models ineffective for unseen drug molecules.",
+          task: "Develop an end-to-end multi-omics graph framework capable of cold-drug generalization (predicting IC50/response for completely novel chemical structures).",
+          action: "Utilized PyTorch Geometric and RDKit to model drugs as molecular graphs (atoms as nodes, bonds as edges). Integrated cell line transcriptomics from the PRISM dataset. Applied long-tail response modeling and Graph Convolutional Networks (GCNs).",
+          result: "Framework currently under benchmarking at Digital University Kerala to evaluate generalization performance against baseline matrix factorization techniques."
+        },
+        interactiveDemoHtml: `
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mt-4">
+            <div class="text-xs font-mono text-teal-400 mb-2 font-bold">Interactive Architecture Flow</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-3 bg-slate-900 rounded-lg border border-slate-800">
+                <i class="fa-solid fa-cubes text-teal-400 mb-1"></i>
+                <div class="font-bold text-white">1. Molecular Graph</div>
+                <div class="text-[10px] text-slate-400">SMILES $\\rightarrow$ RDKit Adjacency</div>
+              </div>
+              <div class="p-3 bg-slate-900 rounded-lg border border-slate-800">
+                <i class="fa-solid fa-network-wired text-indigo-400 mb-1"></i>
+                <div class="font-bold text-white">2. Multi-Omics GNN</div>
+                <div class="text-[10px] text-slate-400">Message Passing + Expression</div>
+              </div>
+              <div class="p-3 bg-slate-900 rounded-lg border border-slate-800">
+                <i class="fa-solid fa-chart-line text-emerald-400 mb-1"></i>
+                <div class="font-bold text-white">3. Cold-Drug IC50</div>
+                <div class="text-[10px] text-slate-400">Response Sensitivity</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      litassistant: {
+        title: "Biomedical Literature Assistant",
+        tagline: "AI-Powered Scientific Discovery Tool using PubMed API & Google Gemini",
+        badge: "Live Demo Available",
+        badgeClass: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+        star: {
+          situation: "Biomedical researchers waste hundreds of hours manually screening thousands of PubMed publications for specific mechanistic drug insights.",
+          task: "Build an automated research pipeline that queries PubMed, parses complex XML medical text, and generates structured AI summaries.",
+          action: "Constructed a Streamlit app powered by BioPython and PubMed Entrez API. Integrated Google Gemini LLM via prompt engineering to synthesize key biological findings.",
+          result: "Reduced literature review synthesis time from hours to seconds for specific disease query pipelines."
+        },
+        interactiveDemoHtml: `
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mt-4">
+            <div class="text-xs font-mono text-indigo-400 mb-2 font-bold">Try Sample Simulator Query</div>
+            <div class="flex gap-2 mb-3">
+              <input id="sample-query" type="text" value="Pancreatic Ductal Adenocarcinoma KRAS inhibitors" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200">
+              <button onclick="runLitSim()" class="bg-teal-500 text-slate-950 px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">Analyze</button>
+            </div>
+            <div id="sim-result" class="p-3 bg-slate-900/90 rounded-lg text-xs text-slate-300 font-mono leading-relaxed hidden">
+              <span class="text-teal-400">[PubMed Engine]:</span> Retrieved 14 relevant articles.<br>
+              <span class="text-amber-300">[Gemini Summary]:</span> KRAS-G12D inhibitors demonstrate synergy with EGFR blockades in pancreatic ductal adenocarcinoma models...
+            </div>
+          </div>
+        `
+      },
+      failurepred: {
+        title: "Industrial Machine Failure Prediction",
+        tagline: "Predictive Analytics & Maintenance Workflow for High-Risk Machinery",
+        badge: "Completed",
+        badgeClass: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20",
+        star: {
+          situation: "Unplanned industrial equipment breakdowns cause massive operational downtime and revenue loss.",
+          task: "Predict equipment failure events beforehand using sensor telemetry logs with severe class imbalance.",
+          action: "Preprocessed multi-sensor dataset, engineered rolling telemetry features, balanced minority failure classes using SMOTE, and trained XGBoost classification models.",
+          result: "Achieved high Recall and Precision-Recall AUC scores for failure prevention, minimizing false negatives."
+        },
+        interactiveDemoHtml: `
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mt-4">
+            <div class="text-xs font-mono text-teal-400 mb-2 font-bold">Feature Importance Ranking (SHAP Proxy)</div>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                  <span>Air Temperature / Process Temp Delta</span>
+                  <span>38%</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2">
+                  <div class="bg-teal-400 h-2 rounded-full" style="width: 38%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                  <span>Rotational Speed (RPM)</span>
+                  <span>29%</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2">
+                  <div class="bg-indigo-400 h-2 rounded-full" style="width: 29%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                  <span>Torque (Nm)</span>
+                  <span>21%</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2">
+                  <div class="bg-amber-400 h-2 rounded-full" style="width: 21%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openProjectModal(key) {
+      const data = projectDetails[key];
+      const modal = document.getElementById('project-modal');
+      const content = document.getElementById('modal-content');
+
+      content.innerHTML = `
+        <div class="inline-block px-2.5 py-1 rounded-full border text-xs font-semibold ${data.badgeClass} mb-3">
+          ${data.badge}
+        </div>
+        <h3 class="text-2xl font-bold text-white">${data.title}</h3>
+        <p class="text-xs font-semibold text-teal-400 mt-1 mb-6">${data.tagline}</p>
+
+        <div class="space-y-4 text-xs text-slate-300">
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+            <span class="font-bold text-teal-400 uppercase tracking-wider block mb-1">Situation</span>
+            ${data.star.situation}
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+            <span class="font-bold text-teal-400 uppercase tracking-wider block mb-1">Task</span>
+            ${data.star.task}
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+            <span class="font-bold text-teal-400 uppercase tracking-wider block mb-1">Action</span>
+            ${data.star.action}
+          </div>
+          <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+            <span class="font-bold text-teal-400 uppercase tracking-wider block mb-1">Result / Status</span>
+            ${data.star.result}
+          </div>
+        </div>
+
+        ${data.interactiveDemoHtml}
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    function runLitSim() {
+      document.getElementById('sim-result').classList.remove('hidden');
+    }
+  </script>
+
+  <!-- CERTIFICATE MODAL VIEWER -->
+<div id="certificateModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="glass-card w-full max-w-4xl rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl flex flex-col max-h-[90vh]">
+    
+    <!-- Modal Header -->
+    <div class="p-4 sm:p-6 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2 text-teal-400 font-bold text-sm sm:text-base">
+        <i class="fa-solid fa-certificate"></i>
+        <span id="certModalTitle">Certificate Viewer</span>
+      </div>
+      <button onclick="closeCertificateModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Modal Content Frame -->
+    <div class="p-2 sm:p-4 flex-1 bg-slate-950 overflow-hidden min-h-[400px]">
+      <iframe id="certIframe" src="" class="w-full h-full rounded-lg border-0 min-h-[450px]" title="Certificate Document"></iframe>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="p-4 border-t border-slate-800 flex justify-between items-center text-xs">
+      <a id="certDownloadBtn" href="" target="_blank" download class="text-teal-400 hover:underline flex items-center gap-1.5">
+        <i class="fa-solid fa-download"></i> Open / Download Direct File
+      </a>
+      <button onclick="closeCertificateModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer">
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>
+
 <script>
-  const projects={
-    graphtcdr:{kicker:'ACTIVE RESEARCH · BIO AI & MULTI-OMICS',title:'Pancreatic-GraphTCDR',subtitle:'Cancer drug-response prediction via graph neural networks',blocks:[['Research question','Exploring graph-based deep learning for cancer drug-response prediction, with a focus on pancreatic cancer and generalisation to unseen drug structures.'],['Approach','Representing drug molecules as graphs and combining molecular information with cell-line omics features. The research uses the PRISM dataset and investigates cold-drug evaluation.'],['Methods & tools','PyTorch, PyTorch Geometric, RDKit, molecular graph representations, multi-omics data and model evaluation.'],['Current status','Active research project. The framework is being developed and benchmarked; results should be interpreted as ongoing rather than a completed validated system.']],tags:['Graph Neural Networks','Multi-Omics','RDKit','PRISM Dataset']},
-    literature:{kicker:'LIVE DEMO · GENAI / NLP',title:'Biomedical Literature Assistant',subtitle:'AI-assisted scientific literature search and summarisation',blocks:[['Purpose','A research application designed to help explore biomedical literature by retrieving relevant publications and producing concise summaries.'],['Approach','Connects Python and the PubMed Entrez API through BioPython, then uses the Google Gemini API to assist with summarisation.'],['Methods & tools','Python, Streamlit, BioPython, PubMed Entrez API, Google Gemini API and prompt engineering.'],['Try it','The live application is available through the Open App link below.']],tags:['Google Gemini API','BioPython','PubMed Entrez','Streamlit'],links:[['Open live app','https://biomedicalliteratureassistant-ck3kw2cgmrdnjxfrsoizts.streamlit.app/'],['GitHub repository','https://github.com/sreekuttysanthosh/Biomedical_Literature_Assistant']]},
-    failure:{kicker:'LIVE APP · PREDICTIVE ANALYTICS',title:'Industrial Machine Failure Prediction',subtitle:'Predictive maintenance workflow',blocks:[['Purpose','A machine-learning project exploring whether equipment failure events can be predicted from industrial sensor data.'],['Workflow','Data preprocessing, handling class imbalance, model training and evaluation, and feature analysis.'],['Methods & tools','Python, Scikit-learn, Pandas and Streamlit. The original project workflow also explored SMOTE and XGBoost.'],['Explore','Open the deployed application or source repository using the links below.']],tags:['Python','Scikit-learn','Pandas','Streamlit','XGBoost'],links:[['Open live app','https://industrial-machine-failure-prediction-pmsvbmeue5ifk6qrcuahtc.streamlit.app/'],['GitHub repository','https://github.com/sreekuttysanthosh/Industrial-Machine-Failure-Prediction']]}
-  };
-  function openProject(key){const p=projects[key];if(!p)return;const c=document.getElementById('projectModalContent');c.innerHTML=`<div class="modal-kicker">${p.kicker}</div><h2 id="modalTitle">${p.title}</h2><p class="modal-sub">${p.subtitle}</p>${p.blocks.map(b=>`<div class="detail-block"><b>${b[0]}</b>${b[1]}</div>`).join('')}<div class="modal-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>${p.links?`<div class="modal-actions">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>`:''}`;document.getElementById('projectModal').classList.add('open');document.body.style.overflow='hidden';}
-  function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
-  function openCertificate(title,url){document.getElementById('certificateTitle').textContent=title;document.getElementById('certificateFrame').src=url;document.getElementById('certificateOpen').href=url;document.getElementById('certificateModal').classList.add('open');document.body.style.overflow='hidden';}
-  function closeCertificate(){document.getElementById('certificateFrame').src='';closeModal('certificateModal');}
-  document.querySelectorAll('.flip-card,.lead-flip').forEach(card=>{const flip=()=>card.classList.toggle('flipped');card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;flip();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}})});
-  document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.project').forEach(card=>{card.style.display=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter?'flex':'none';});}));
-  const menuToggle=document.getElementById('menuToggle'),mobileNav=document.getElementById('mobileNav');menuToggle.addEventListener('click',()=>mobileNav.classList.toggle('open'));mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
-  const themeToggle=document.getElementById('themeToggle');themeToggle.addEventListener('click',()=>{const dark=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!dark);themeToggle.innerHTML=dark?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';});
-  let interestIndex=0;const track=document.getElementById('interestTrack');function moveInterests(dir){const cards=[...track.children];const visible=window.innerWidth<=650?1:2;const max=Math.max(0,cards.length-visible);interestIndex=Math.max(0,Math.min(max,interestIndex+dir));const gap=17;const width=cards[0].getBoundingClientRect().width+gap;track.style.transform=`translateX(-${interestIndex*width}px)`;}document.getElementById('interestPrev').addEventListener('click',()=>moveInterests(-1));document.getElementById('interestNext').addEventListener('click',()=>moveInterests(1));window.addEventListener('resize',()=>{interestIndex=0;track.style.transform='translateX(0)';});
-  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){if(m.id==='certificateModal')closeCertificate();else closeModal(m.id);}}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('projectModal');closeCertificate();}});document.getElementById('year').textContent=new Date().getFullYear();
+  function openCertificateModal(title, fileUrl) {
+    document.getElementById('certModalTitle').innerText = title;
+    document.getElementById('certIframe').src = fileUrl;
+    document.getElementById('certDownloadBtn').href = fileUrl;
+    document.getElementById('certificateModal').classList.remove('hidden');
+  }
+
+  function closeCertificateModal() {
+    document.getElementById('certificateModal').classList.add('hidden');
+    document.getElementById('certIframe').src = '';
+  }
 </script>
-</body>
-</html>
+<script>
+  function openCertificateModal(title, fileUrl) {
+    document.getElementById('certModalTitle').innerText = title;
+    
+    const iframe = document.getElementById('certIframe');
+    iframe.src = fileUrl;
+    
+    document.getElementById('certDownloadBtn').href = fileUrl;
+    document.getElementById('certificateModal').classList.remove('hidden');
+  }
+
+  function closeCertificateModal() {
+    document.getElementById('certificateModal').classList.add('hidden');
